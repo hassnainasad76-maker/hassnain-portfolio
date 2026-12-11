@@ -1,4 +1,4 @@
-
+﻿
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -18,12 +18,12 @@ type Project = {
 
 const services = [
   {
-    icon: '⌘',
+    icon: 'âŒ˜',
     title: 'Software Development',
     description: 'Custom software solutions designed around your business needs.',
   },
   {
-    icon: '▣',
+    icon: 'â–£',
     title: 'Android Applications',
     description: 'Modern Android applications for businesses and individuals.',
   },
@@ -67,7 +67,7 @@ export default function Home() {
           <a href="#about">About</a>
           <a href="#services">Services</a>
           <a href="#projects">Projects</a>
-          <a href="#contact" className="nav-contact">Let's Talk ↗</a>
+          <a href="#contact" className="nav-contact">Let's Talk â†—</a>
         </div>
       </nav>
 
@@ -91,7 +91,7 @@ export default function Home() {
           </p>
 
           <div className="hero-buttons">
-            <a href="#projects" className="btn-primary">Explore My Work ↗</a>
+            <a href="#projects" className="btn-primary">Explore My Work â†—</a>
             <a href="#contact" className="btn-secondary">Contact Me</a>
           </div>
 
@@ -114,7 +114,7 @@ export default function Home() {
         <div className="hero-visual">
           <div className="code-card">
             <div className="code-top">
-              <span>●</span><span>●</span><span>●</span>
+              <span>â—</span><span>â—</span><span>â—</span>
               <small>developer.tsx</small>
             </div>
             <div className="code-body">
@@ -129,7 +129,7 @@ export default function Home() {
               <p>&nbsp; passion: <span className="code-green">true</span></p>
               <p>{'}'};</p>
               <div className="code-bottom">
-                Building something amazing... <span>▌</span>
+                Building something amazing... <span>â–Œ</span>
               </div>
             </div>
           </div>
@@ -161,7 +161,7 @@ export default function Home() {
               <div className="service-icon">{service.icon}</div>
               <h3>{service.title}</h3>
               <p>{service.description}</p>
-              <a href="#contact">Discuss a project ↗</a>
+              <a href="#contact">Discuss a project â†—</a>
             </article>
           ))}
         </div>
@@ -201,7 +201,7 @@ export default function Home() {
                   />
                 ) : (
                   <div className="preview-symbol">
-                    {project.title.toLowerCase().includes('khata') ? '◈' : '</>'}
+                    {project.title.toLowerCase().includes('khata') ? 'â—ˆ' : '</>'}
                   </div>
                 )}
 
@@ -233,7 +233,7 @@ export default function Home() {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        Live Website ↗
+                        Live Website â†—
                       </a>
                     )}
 
@@ -243,7 +243,7 @@ export default function Home() {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        GitHub ↗
+                        GitHub â†—
                       </a>
                     )}
                   </div>
@@ -264,17 +264,17 @@ export default function Home() {
           rel="noopener noreferrer"
           className="btn-primary"
         >
-          Contact on WhatsApp ↗
+          Contact on WhatsApp â†—
         </a>
-        <a href="mailto:YOUR_EMAIL@gmail.com" className="email-link">
-          YOUR_EMAIL@gmail.com
+        <a href="mailto:hassnainasadrajpoot@gmail.com" className="email-link">
+          hassnainasadrajpoot@gmail.com
         </a>
       </section>
 
       <footer className="footer">
         <a href="#home" className="logo">HA<span>.</span></a>
-        <p>© 2026 Hassnain Asad. All rights reserved.</p>
-        <a href="#home">Back to top ↑</a>
+        <p>Â© 2026 Hassnain Asad. All rights reserved.</p>
+        <a href="#home">Back to top â†‘</a>
       </footer>
     </main>
   );
