@@ -35,6 +35,36 @@ const services = [
   },
 ];
 
+
+const PROJECT_PHOTOS: Record<string, string> = {
+  'hotel-reservation-website': 'photo-1611892440504-42a792e24d32',
+  'modern-e-commerce-store': 'photo-1523275335684-37898b6baf30',
+  'analytics-admin-dashboard': 'photo-1460925895917-afdab827c52f',
+  'live-weather-dashboard': 'photo-1534088568595-a066f410bcda',
+  'job-search-portal': 'photo-1521737711867-e3b97375f902',
+  'inventory-management-system': 'photo-1586528116311-ad8dd3c8310d',
+  'customer-relationship-manager': 'photo-1556761175-b413da4baf72',
+  'fruit-mandi-khata': 'photo-1542838132-92c53300491e',
+  'online-learning-platform': 'photo-1509062522246-3755977927d7',
+  'expense-and-budget-tracker': 'photo-1554224155-6726b3ff858f',
+  'fitness-activity-tracker': 'photo-1517836357463-d25dfeac3438',
+  'food-delivery-app-ui': 'photo-1504674900247-0877df9cc836',
+  'restaurant-website-and-menu': 'photo-1517248135467-4c7edcad34c4',
+  'school-management-portal': 'photo-1503676260728-1c00da094a0b',
+  'customer-support-chat-ui': 'photo-1521737711867-e3b97375f902',
+  'hassnain-asad-portfolio': 'photo-1498050108023-c5249f4df085',
+  'task-management-workspace': 'photo-1484480974693-6e0a7f3c8c6b',
+  'travel-booking-experience': 'photo-1464822759023-fed622ff2c3b',
+  'personal-blog-and-articles': 'photo-1499750310107-5fef28a66643',
+  'real-estate-listings': 'photo-1600596542815-ffad4c1539a9'
+};
+
+const projectSlug = (title: string) =>
+  title.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+const projectPhotoUrl = (id: string) =>
+  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=85`;
+
 export default function Home() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
@@ -198,9 +228,9 @@ export default function Home() {
                   {(index + 1).toString().padStart(2, '0')}
                 </span>
 
-                {project.image_url ? (
+                {(project.image_url || PROJECT_PHOTOS[projectSlug(project.title)]) ? (
                   <img
-                    src={project.image_url}
+                    src={project.image_url || projectPhotoUrl(PROJECT_PHOTOS[projectSlug(project.title)] || PROJECT_PHOTOS["hassnain-asad-portfolio"])}
                     alt={project.title}
                     className="h-full w-full object-cover"
                   />

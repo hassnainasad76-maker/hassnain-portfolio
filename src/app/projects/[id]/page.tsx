@@ -17,6 +17,15 @@ type Project = {
   github_url: string | null;
 };
 
+function slugify(value: string) {
+  return value
+    .toLowerCase()
+    .trim()
+    .replace(/&/g, 'and')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
 export default function ProjectDetails() {
   const params = useParams<{ id: string }>();
   const [project, setProject] = useState<Project | null>(null);
@@ -63,8 +72,12 @@ export default function ProjectDetails() {
   }
 
   const images = Array.from(
-    new Set([...(project.image_urls || []), project.image_url || ''].filter(Boolean))
+    new Set(
+      [...(project.image_urls || []), project.image_url || ''].filter(Boolean)
+    )
   );
+
+  const demoUrl = `/demos/${slugify(project.title)}`;
 
   return (
     <main className="min-h-screen bg-[#080b09] px-5 py-10 text-white">
@@ -132,16 +145,12 @@ export default function ProjectDetails() {
         )}
 
         <section className="flex flex-wrap gap-4">
-          {project.live_url && (
-            <a
-              href={project.live_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-lg bg-lime-400 px-7 py-3 font-bold text-black hover:bg-lime-300"
-            >
-              Live Demo →
-            </a>
-          )}
+          <Link
+            href={demoUrl}
+            className="rounded-lg bg-lime-400 px-7 py-3 font-bold text-black hover:bg-lime-300"
+          >
+            Live Demo →
+          </Link>
 
           {project.github_url && (
             <a
@@ -151,6 +160,17 @@ export default function ProjectDetails() {
               className="rounded-lg border border-white/20 px-7 py-3 font-bold hover:border-lime-400"
             >
               GitHub →
+            </a>
+          )}
+
+          {project.live_url && (
+            <a
+              href={project.live_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg border border-white/20 px-7 py-3 font-bold hover:border-lime-400"
+            >
+              External Website ↗
             </a>
           )}
         </section>
