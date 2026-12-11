@@ -2,6 +2,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
 
 type Project = {
@@ -114,7 +115,7 @@ export default function Home() {
         <div className="hero-visual">
           <div className="code-card">
             <div className="code-top">
-              <span>*</span><span>*</span><span>*</span>
+              <span>●</span><span>●</span><span>●</span>
               <small>developer.tsx</small>
             </div>
             <div className="code-body">
@@ -129,7 +130,7 @@ export default function Home() {
               <p>&nbsp; passion: <span className="code-green">true</span></p>
               <p>{'}'};</p>
               <div className="code-bottom">
-                Building something amazing... <span>*</span>
+                Building something amazing... <span>|</span>
               </div>
             </div>
           </div>
@@ -187,7 +188,11 @@ export default function Home() {
 
         <div className="project-grid">
           {projects.map((project, index) => (
-            <article className="project-card" key={project.id}>
+            <Link
+              href={`/projects/${project.id}`}
+              className="project-card"
+              key={project.id}
+            >
               <div className="project-preview">
                 <span className="project-number">
                   {(index + 1).toString().padStart(2, '0')}
@@ -200,21 +205,11 @@ export default function Home() {
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <div className="preview-symbol">
-                    {project.title.toLowerCase().includes('khata') ? '*ˆ' : '</>'}
-                  </div>
-                )}
-
-                {project.featured && (
-                  <span className="project-status">Featured</span>
+                  <div className="preview-symbol">&lt;/&gt;</div>
                 )}
               </div>
 
               <div className="project-info">
-                <span className="project-category">
-                  {project.category || 'Project'}
-                </span>
-
                 <h3>{project.title}</h3>
 
                 <p>{project.description}</p>
@@ -225,31 +220,11 @@ export default function Home() {
                   ))}
                 </div>
 
-                {(project.live_url || project.github_url) && (
-                  <div className="mt-5 flex flex-wrap gap-4">
-                    {project.live_url && (
-                      <a
-                        href={project.live_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Live Website -&gt;
-                      </a>
-                    )}
-
-                    {project.github_url && (
-                      <a
-                        href={project.github_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        GitHub -&gt;
-                      </a>
-                    )}
-                  </div>
-                )}
+                <span className="mt-5 inline-block text-lime-400">
+                  View Project -&gt;
+                </span>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       </section>
@@ -274,9 +249,8 @@ export default function Home() {
       <footer className="footer">
         <a href="#home" className="logo">HA<span>.</span></a>
         <p>(c) 2026 Hassnain Asad. All rights reserved.</p>
-        <a href="#home">Back to top ^`</a>
+        <a href="#home">Back to top ^</a>
       </footer>
     </main>
   );
 }
-
