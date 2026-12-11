@@ -18,12 +18,12 @@ type Project = {
 
 const services = [
   {
-    icon: 'âŒ˜',
+    icon: 'CODE',
     title: 'Software Development',
     description: 'Custom software solutions designed around your business needs.',
   },
   {
-    icon: 'â–£',
+    icon: 'APPS',
     title: 'Android Applications',
     description: 'Modern Android applications for businesses and individuals.',
   },
@@ -67,7 +67,7 @@ export default function Home() {
           <a href="#about">About</a>
           <a href="#services">Services</a>
           <a href="#projects">Projects</a>
-          <a href="#contact" className="nav-contact">Let's Talk â†—</a>
+          <a href="#contact" className="nav-contact">Let's Talk -&gt;</a>
         </div>
       </nav>
 
@@ -91,7 +91,7 @@ export default function Home() {
           </p>
 
           <div className="hero-buttons">
-            <a href="#projects" className="btn-primary">Explore My Work â†—</a>
+            <a href="#projects" className="btn-primary">Explore My Work -&gt;</a>
             <a href="#contact" className="btn-secondary">Contact Me</a>
           </div>
 
@@ -114,7 +114,7 @@ export default function Home() {
         <div className="hero-visual">
           <div className="code-card">
             <div className="code-top">
-              <span>â—</span><span>â—</span><span>â—</span>
+              <span>*</span><span>*</span><span>*</span>
               <small>developer.tsx</small>
             </div>
             <div className="code-body">
@@ -129,7 +129,7 @@ export default function Home() {
               <p>&nbsp; passion: <span className="code-green">true</span></p>
               <p>{'}'};</p>
               <div className="code-bottom">
-                Building something amazing... <span>â–Œ</span>
+                Building something amazing... <span>*</span>
               </div>
             </div>
           </div>
@@ -161,7 +161,7 @@ export default function Home() {
               <div className="service-icon">{service.icon}</div>
               <h3>{service.title}</h3>
               <p>{service.description}</p>
-              <a href="#contact">Discuss a project â†—</a>
+              <a href="#contact">Discuss a project -&gt;</a>
             </article>
           ))}
         </div>
@@ -201,7 +201,7 @@ export default function Home() {
                   />
                 ) : (
                   <div className="preview-symbol">
-                    {project.title.toLowerCase().includes('khata') ? 'â—ˆ' : '</>'}
+                    {project.title.toLowerCase().includes('khata') ? '*ˆ' : '</>'}
                   </div>
                 )}
 
@@ -233,7 +233,7 @@ export default function Home() {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        Live Website â†—
+                        Live Website -&gt;
                       </a>
                     )}
 
@@ -243,7 +243,7 @@ export default function Home() {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        GitHub â†—
+                        GitHub -&gt;
                       </a>
                     )}
                   </div>
@@ -264,7 +264,7 @@ export default function Home() {
           rel="noopener noreferrer"
           className="btn-primary"
         >
-          Contact on WhatsApp â†—
+          Contact on WhatsApp -&gt;
         </a>
         <a href="mailto:hassnainasadrajpoot@gmail.com" className="email-link">
           hassnainasadrajpoot@gmail.com
@@ -273,9 +273,10 @@ export default function Home() {
 
       <footer className="footer">
         <a href="#home" className="logo">HA<span>.</span></a>
-        <p>Â© 2026 Hassnain Asad. All rights reserved.</p>
-        <a href="#home">Back to top â†‘</a>
+        <p>(c) 2026 Hassnain Asad. All rights reserved.</p>
+        <a href="#home">Back to top ^`</a>
       </footer>
     </main>
   );
 }
+
