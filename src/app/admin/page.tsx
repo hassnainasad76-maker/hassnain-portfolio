@@ -41,15 +41,29 @@ export default function AdminDashboard() {
   }, []);
 
   async function checkSession() {
-    const { data } = await supabase.auth.getSession();
+    try {
+      const sessionResult = await Promise.race([
+        supabase.auth.getSession(),
+        new Promise<never>((_, reject) =>
+          setTimeout(() => reject(new Error('Supabase session check timed out. Please refresh and try again.')), 12000)
+        ),
+      ]);
 
-    if (!data.session) {
-      router.replace('/admin/login');
-      return;
+      if (!sessionResult.data.session) {
+        router.replace('/admin/login');
+        return;
+      }
+
+      await loadProjects();
+    } catch (error) {
+      setMessage(
+        error instanceof Error
+          ? error.message
+          : 'Could not verify your login. Please refresh and try again.'
+      );
+    } finally {
+      setLoading(false);
     }
-
-    await loadProjects();
-    setLoading(false);
   }
 
   async function loadProjects() {
